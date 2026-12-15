@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telafio: yanlış yapılan konu, unutulmadan telafi edilir</title>
+<meta name="description" content="Telafio, çocuğunuzun yanlış yaptığı konuyu bulur, kısaca anlatır ve unutmasına fırsat vermeden yeniden sorar. 3, 4 ve 8. sınıf (LGS) ile BİLSEM alıştırmaları.">
+<meta property="og:title" content="Telafio">
+<meta property="og:description" content="Yanlış yapılan konu, unutulmadan telafi edilir.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://telafio.com/">
+<meta property="og:image" content="https://telafio.com/icon-180.png">
+<link rel="canonical" href="https://telafio.com/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1d2a4d;--soft:#55607a;--paper:#f4f6fb;--card:#fff;--rule:#dfe5f0;--blue:#2448b8;--deep:#183287;--on:#fffdf7;--sun:#ffc531;--sun-deep:#d99a00;--sun-ink:#3b2a00;--red:#c8372d;--red-soft:#fbe7e4;--green:#1f7a4d;--green-soft:#e1f2e8;--link:#2448b8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ebf3;--soft:#a7b0c6;--paper:#12151d;--card:#1b1f2a;--rule:#2e3546;--red:#ff8b80;--red-soft:#3a1f1d;--green:#5fd39a;--green-soft:#17301f;--link:#9db4ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;font:700 1.05rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;padding:14px 22px;border-radius:16px;text-decoration:none;border:0;cursor:pointer}
+.sun{background:var(--sun);color:var(--sun-ink);box-shadow:0 4px 0 var(--sun-deep)}
+.sun:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sun-deep)}
+/* Üst bölüm: marka mavisi */
+.top{background:var(--blue);background:#2448b8;color:var(--on)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 1.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+.login{color:inherit;font-weight:700;text-decoration:none;padding:10px 16px;border:2px solid #ffffff66;border-radius:14px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:44px;padding-bottom:84px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem)}
+.hero .lead{font-size:1.2rem;margin:20px 0 28px;max-width:34ch;color:#e3e9ff}
+.hero .small{margin-top:18px;color:#cdd7ff;font-size:.98rem}
+.hero .small a{color:#fff}
+/* Örnek soru */
+.quiz{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 8px 0 var(--deep)}
+.quiz .tag{color:var(--soft);font-weight:700;font-size:.95rem}
+.quiz .q{font-size:1.18rem;font-weight:500;margin:8px 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:700 1.2rem/1 Figtree,system-ui,sans-serif;color:inherit;background:var(--card);border:2px solid var(--rule);border-bottom-width:4px;border-radius:16px;padding:16px 10px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--link)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok{border-color:var(--green);background:var(--green-soft);opacity:1}
+.opt.no{border-color:var(--red);background:var(--red-soft);opacity:1}
+.say{margin-top:16px;border-radius:16px;padding:14px 16px;background:var(--green-soft)}
+.say.no{background:var(--red-soft)}
+.say b{display:block}
+.again{margin-top:12px;background:none;border:0;color:var(--link);font:700 1rem Figtree,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
+section{padding:84px 0}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem)}
+.sub{color:var(--soft);max-width:60ch;margin-top:14px}
+/* Tekrar aralıkları */
+.days{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.days svg{width:84px;height:84px;display:block;margin-bottom:14px}
+.days .t{stroke:var(--rule)}
+.days .a{stroke:var(--link)}
+.days .z{stroke:var(--sun)}
+.days h3{font-size:1.2rem}
+.days p{color:var(--soft);font-size:1rem;margin-top:4px}
+.back{margin-top:30px;font-weight:500}
+/* Neler yapar */
+.alt{background:var(--card);border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.do{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;margin-top:44px}
+.do h3{font-size:1.35rem;margin-bottom:8px}
+.do p{color:var(--soft)}
+.kid{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;margin-top:64px;padding:30px 36px;border-radius:24px;background:#2448b8;color:var(--on)}
+.kid svg{width:100%;height:auto;display:block}
+.kid h3{font-size:1.6rem;margin-bottom:10px}
+.kid p{color:#e3e9ff}
+/* Sınıflar ve güven */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+dl{margin:28px 0 0}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:2px solid var(--rule)}
+dt{font-weight:700}
+dd{margin:0;color:var(--soft);text-align:right}
+.trust{list-style:none;margin:28px 0 0;padding:0}
+.trust li{padding:14px 0;border-top:2px solid var(--rule)}
+.end{background:#2448b8;color:var(--on);text-align:center}
+.end p{margin:14px auto 28px;max-width:46ch;color:#e3e9ff}
+footer{padding:30px 0;color:var(--soft);font-size:.98rem}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;gap:36px;padding-top:24px;padding-bottom:60px}
+ section{padding:60px 0}
+ .do,.two{grid-template-columns:1fr;gap:34px}
+ .days{grid-template-columns:1fr;gap:0}
+ .days li{display:grid;grid-template-columns:60px 1fr;column-gap:16px;padding:14px 0;border-top:2px solid var(--rule)}
+ .days svg{width:60px;height:60px;margin:0;grid-row:1/3}
+ .days h3{align-self:end}
+ .kid{grid-template-columns:1fr;padding:26px 22px;gap:18px}
+ .kid svg{max-width:170px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+ <header class="in bar">
+  <a class="brand" href="./" aria-label="Telafio"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#fffdf7"/><circle cx="256" cy="256" r="130" fill="none" stroke="#2448b8" stroke-width="64" stroke-dasharray="650 166.8"/><circle cx="256" cy="256" r="130" fill="none" stroke="#ffc531" stroke-width="64" stroke-dasharray="130 686.8" stroke-dashoffset="-668.4" transform="translate(14 -14)"/></svg><span translate="no">telafio</span></a>
+  <a class="login" data-app href="https://ozgurkovan.github.io/lgs-defter/">Giriş yap</a>
+ </header>
+ <main class="in hero">
+  <div>
+   <h1>Yanlış yapılan konu, unutulmadan telafi edilir.</h1>
+   <p class="lead">Telafio çocuğunuzun takıldığı konuyu bulur, kısaca anlatır ve unutmasına fırsat vermeden yeniden sorar.</p>
+   <a class="btn sun" href="#tekrar">Nasıl çalıştığını görün</a>
+   <p class="small">3, 4 ve 8. sınıf (LGS) ile BİLSEM alıştırmaları.</p>
+  </div>
+  <div class="quiz" id="quiz">
+   <p class="tag">Örnek soru, 4. sınıf kesirler</p>
+   <p class="q">Ela pizzanın 2/8’ini, kardeşi 3/8’ini yedi. Pizzanın ne kadarı kaldı?</p>
+   <div class="opts">
+    <button class="opt" data-a="3/8">3/8</button>
+    <button class="opt" data-a="5/8">5/8</button>
+    <button class="opt" data-a="5/16">5/16</button>
+    <button class="opt" data-a="1/8">1/8</button>
+   </div>
+   <div aria-live="polite" id="say"></div>
+  </div>
+ </main>
+</div>
+
+<section id="tekrar"><div class="in">
+ <h2>Her tekrarda ara açılır</h2>
+ <p class="sub">Yanlış yapılan soru defterde kalmaz. Aynı konudan yeni sorular, her seferinde daha uzun aralıkla geri gelir.</p>
+ <ol class="days" id="days"></ol>
+ <p class="back">Arada yine yanlış yaparsa konu ertesi güne döner, tekrarlar baştan başlar.</p>
+</div></section>
+
+<section class="alt"><div class="in">
+ <h2>Evde neyi kolaylaştırır?</h2>
+ <div class="do">
+  <div><h3>Kâğıt denemeyi fotoğraflayın</h3><p>Telafio denemeyi notlar, yanlışların çözümünü yazar ve takıldığı konuları tekrarlarına ekler. Çoğu zaman bir saat içinde hazır olur.</p></div>
+  <div><h3>“Bu konu neydi?” demesin</h3><p>Çocuk sorunun altındaki “Konuyu hatırla” düğmesinden kısa anlatımı açar, sonra soruya döner.</p></div>
+  <div><h3>Nerede takıldığını görün</h3><p>Veli raporu hangi konuların oturduğunu, hangilerinde tahmin ettiğini ve denemelerde netinin nasıl değiştiğini gösterir.</p></div>
+  <div><h3>Her gün az ve belli iş</h3><p>Günlük soru sayısını siz seçersiniz. Çocuk girince yalnızca o günün tekrarlarını görür.</p></div>
+ </div>
+ <div class="kid"><svg class="hero" viewBox="0 0 200 220" role="img" aria-label="Telafio kahramanı"><ellipse cx="100" cy="207" rx="52" ry="7" fill="rgba(0,0,0,.12)"/><rect x="82.5" y="150" width="13.5" height="48" rx="6.75" fill="#F5CBA7"/><rect x="104" y="150" width="13.5" height="48" rx="6.75" fill="#F5CBA7"/><ellipse cx="86.25" cy="200" rx="13.75" ry="6.5" fill="#2EC4B6" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><ellipse cx="113.75" cy="200" rx="13.75" ry="6.5" fill="#2EC4B6" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><rect x="78.5" y="140" width="43" height="25" rx="9" fill="#264653"/><rect x="77.5" y="96" width="45" height="48" rx="15" fill="#F25C54"/><rect x="80.5" y="118" width="39" height="5" rx="2" fill="#fff" opacity=".9"/><rect x="80.5" y="130" width="39" height="5" rx="2" fill="#fff" opacity=".9"/><line x1="81.5" y1="106" x2="43" y2="111" stroke="#F5CBA7" stroke-width="13.5" stroke-linecap="round"/><line x1="43" y1="111" x2="43" y2="77.5" stroke="#F5CBA7" stroke-width="12.15" stroke-linecap="round"/><ellipse cx="59.25" cy="101.95" rx="13.924999999999999" ry="11.475" fill="#F5CBA7"/><path d="M67.4 100.75 q-6.15 -4.7250000000000005 -12.3 0" stroke="#d8b393" stroke-width="1.6" fill="none" stroke-linecap="round"/><line x1="81.5" y1="106" x2="72.5" y2="107" stroke="#F25C54" stroke-width="19.5" stroke-linecap="round"/><circle cx="43" cy="77.5" r="10.87" fill="#F5CBA7"/><text x="23.630000000000003" y="73.5" text-anchor="middle" font-size="12">✨</text><line x1="118.5" y1="106" x2="157" y2="111" stroke="#F5CBA7" stroke-width="13.5" stroke-linecap="round"/><line x1="157" y1="111" x2="157" y2="77.5" stroke="#F5CBA7" stroke-width="12.15" stroke-linecap="round"/><ellipse cx="140.75" cy="101.95" rx="13.924999999999999" ry="11.475" fill="#F5CBA7"/><path d="M132.6 100.75 q6.15 -4.7250000000000005 12.3 0" stroke="#d8b393" stroke-width="1.6" fill="none" stroke-linecap="round"/><line x1="118.5" y1="106" x2="127.5" y2="107" stroke="#F25C54" stroke-width="19.5" stroke-linecap="round"/><circle cx="157" cy="77.5" r="10.87" fill="#F5CBA7"/><text x="176.37" y="73.5" text-anchor="middle" font-size="12">✨</text><circle cx="66" cy="70" r="11" fill="#6B3E26"/><circle cx="134" cy="70" r="11" fill="#6B3E26"/><rect x="94" y="80" width="12" height="18" rx="5" fill="#d8b393"/><circle cx="70" cy="61" r="6.5" fill="#F5CBA7"/><circle cx="130" cy="61" r="6.5" fill="#F5CBA7"/><circle cx="100" cy="58" r="30" fill="#F5CBA7"/><path d="M67 62 C61 27 86 17 102 19 C121 20 140 31 133 62 C128 45 117 39 103 39 C89 39 75 45 67 62 Z" fill="#6B3E26"/><path d="M56 52 L64 57 L56 62 Z M72 52 L64 57 L72 62 Z" fill="#FF6FA8"/><circle cx="64" cy="57" r="2.6" fill="#E84D8A"/><path d="M128 52 L136 57 L128 62 Z M144 52 L136 57 L144 62 Z" fill="#FF6FA8"/><circle cx="136" cy="57" r="2.6" fill="#E84D8A"/><ellipse cx="89" cy="60" rx="4" ry="5" fill="#2D2A32"/><circle cx="90.4" cy="58.2" r="1.5" fill="#fff"/><ellipse cx="111" cy="60" rx="4" ry="5" fill="#2D2A32"/><circle cx="112.4" cy="58.2" r="1.5" fill="#fff"/><circle cx="82" cy="69" r="5" fill="#F79E9E" opacity=".55"/><circle cx="118" cy="69" r="5" fill="#F79E9E" opacity=".55"/><path d="M89.75 71 Q100 79.5 110.25 71" stroke="#9A4A3C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M72 44 Q100 26 128 44" stroke="#2EC4B6" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div><h3>Çalıştıkça güçlenen bir kahraman</h3><p>Doğru cevaplar kahramanı besler. Çocuk uzun süre çalışmazsa kahraman acıkır ve onu çağırır. Oyunları isterseniz kapatırsınız.</p></div></div>
+</div></section>
+
+<section><div class="in two">
+ <div><h2>Hangi sınıflar?</h2>
+  <dl>
+   <div><dt>3. sınıf</dt><dd>5 ders</dd></div>
+   <div><dt>4. sınıf</dt><dd>6 ders</dd></div>
+   <div><dt>8. sınıf, LGS</dt><dd>6 ders ve denemeler</dd></div>
+   <div><dt>BİLSEM</dt><dd>1, 2 ve 3. sınıfa alıştırma</dd></div>
+  </dl>
+  <p class="sub">Bu sınıflarda yaklaşık 7.000 soru var. Öbür sınıfların soruları hazırlanıyor.</p></div>
+ <div><h2>Çocuğunuz güvende</h2>
+  <ul class="trust">
+   <li>Reklam yok. Çocuğun ekranında fiyat ya da satın alma teklifi görünmez.</li>
+   <li>Başka aileler çocuğunuzun çalışmasını göremez. Öğretmeni isterseniz siz eklersiniz.</li>
+   <li>Kimlik numarası, adres ve okul adı istemeyiz. Çocuğun hesabını istediğiniz an silersiniz.</li>
+   <li>Sorular ve çözümler yapay zekâyla hazırlanır. Çocuk şüpheli bulduğu soruyu tek dokunuşla bildirir.</li>
+  </ul></div>
+</div></section>
+
+<section class="end"><div class="in">
+ <h2>Şu an davetle açılıyoruz</h2>
+ <p>Davet kodunuz varsa giriş sayfasından hesabınızı açabilirsiniz.</p>
+ <a class="btn sun" data-app href="https://ozgurkovan.github.io/lgs-defter/">Telafio’ya gir</a>
+</div></section>
+
+<footer><div class="in">© 2026 Telafio</div></footer>
+
+<script>
+(() => {
+  const C = 2 * Math.PI * 34;
+  const steps = [['Ertesi gün', 'Aynı konudan ilk soru.'], ['2 gün sonra', 'Doğruysa ara açılır.'], ['4 gün sonra', 'Başka bir soruyla.'], ['14 gün sonra', 'Hâlâ hatırlıyor mu?'], ['30 gün sonra', 'Bilirse konu telafi edilmiş sayılır.']];
+  document.getElementById('days').innerHTML = steps.map(([t, p], i) => {
+    const done = C * (i + 1) / 5, last = i === 4;
+    return `<li><svg viewBox="0 0 84 84" aria-hidden="true"><g fill="none" stroke-width="13" transform="rotate(-90 42 42)"><circle class="t" cx="42" cy="42" r="34"/><circle class="a" cx="42" cy="42" r="34" stroke-dasharray="${C * Math.min(i + 1, 4) / 5} ${C}"/>${last ? `<circle class="z" cx="42" cy="42" r="34" stroke-dasharray="${C / 5} ${C}" stroke-dashoffset="${-C * 4 / 5}"/>` : ''}</g></svg><h3>${t}</h3><p>${p}</p></li>`;
+  }).join('');
+  const why = {
+    '3/8': ['Doğru!', 'Yenen kısım 2/8 + 3/8 = 5/8. Bütünden çıkarınca 8/8 − 5/8 = 3/8 kalır.'],
+    '5/8': ['Yenen kısmı buldun, soru kalanı soruyor.', '2/8 + 3/8 = 5/8 yendi. Kalan: 8/8 − 5/8 = 3/8.'],
+    '5/16': ['Paydaları da topladın.', 'Dilimlerin büyüklüğü değişmez, payda 8 kalır. Yenen 5/8, kalan 3/8.'],
+    '1/8': ['İki kesri birbirinden çıkardın.', 'Önce yenenleri topla: 5/8. Sonra bütünden çıkar: 8/8 − 5/8 = 3/8.'],
+  };
+  const say = document.getElementById('say'), opts = [...document.querySelectorAll('.opt')];
+  const reset = () => { opts.forEach((o) => { o.disabled = false; o.classList.remove('ok', 'no'); }); say.replaceChildren(); };
+  opts.forEach((b) => b.addEventListener('click', () => {
+    const ok = b.dataset.a === '3/8';
+    opts.forEach((o) => { o.disabled = true; if (o.dataset.a === '3/8') o.classList.add('ok'); });
+    if (!ok) b.classList.add('no');
+    const box = document.createElement('div'); box.className = 'say' + (ok ? '' : ' no');
+    const t = document.createElement('b'); t.textContent = why[b.dataset.a][0];
+    box.append(t, why[b.dataset.a][1] + (ok ? '' : ' Telafio bu konuyu yarın yeniden sorardı.'));
+    const again = document.createElement('button'); again.className = 'again'; again.textContent = 'Yeniden dene';
+    again.addEventListener('click', () => { reset(); opts[0].focus(); });
+    say.replaceChildren(box, again);
+  }));
+})();
+</script>
+</body>
+</html>
